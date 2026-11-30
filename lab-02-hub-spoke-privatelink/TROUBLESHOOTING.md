@@ -4,12 +4,9 @@
 - **Issue:** `terraform apply` failed with `403 RequestDisallowedByAzure` due to regional provisioning restrictions.
 - **Fix:** Changed `location` to `"Italy North"` in `main.tf` and re-ran `terraform apply`.
 
-## 2. Resource Group Deletion Blocked by Private DNS Zone
-- **Issue:** Resource Group deletion failed because the Private DNS Zone (`privatelink.blob.core.windows.net`) was still present in the Resource Group.
-- **Fix:** Deleted the Private DNS Zone manually via Azure CLI, then re-ran `terraform apply` to reconcile the Terraform state and recreate the resources cleanly in `Italy North`:
-  ```bash
-  az network private-dns zone delete -g rg-tf-hub-spoke-lab -n privatelink.blob.core.windows.net -y
-  terraform apply -auto-approve
+### 2. Resource Group Deletion Blocked (Region Replacement)
+**Issue:** Changing the Resource Group location from `West Europe` to `Italy North` triggered a destroy-and-recreate cycle during `terraform apply`, which failed because the Private DNS Zone remained nested inside the old Resource Group.
+**Fix:** Deleted the Private DNS Zone via Azure CLI (`az network private-dns zone delete -g rg-tf-hub-spoke-lab -n privatelink.blob.core.windows.net -y`) and re-ran `terraform apply` to complete the replacement.
   ```
 
 ## 3. Private Endpoint IP Returned `None`
