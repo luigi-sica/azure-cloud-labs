@@ -1,0 +1,19 @@
+{
+  "Name": "NetOps Restricted Operator",
+  "IsCustom": true,
+  "Description": "Manages network resources without permission to delete VNets or virtual network peerings",
+  "Actions": [
+    "*/read",
+    "Microsoft.Network/*",
+    "Microsoft.Resources/deployments/*"
+  ],
+  "NotActions": [
+    "Microsoft.Network/virtualNetworks/delete",
+    "Microsoft.Network/virtualNetworks/virtualNetworkPeerings/delete"
+  ],
+  "DataActions": [],
+  "NotDataActions": [],
+  "AssignableScopes": [
+    "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-lab-iam"
+  ]
+}
