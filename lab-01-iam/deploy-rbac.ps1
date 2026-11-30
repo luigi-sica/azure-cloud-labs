@@ -1,4 +1,3 @@
-```powershell
 # Variables
 $SubscriptionId = "<SUBSCRIPTION_ID>"
 $TenantDomain   = "<TENANT_DOMAIN>.onmicrosoft.com"
@@ -59,4 +58,3 @@ Remove-AzRoleAssignment -ObjectId $TestUser.Id -RoleDefinitionName $RoleName -Sc
 Get-AzRoleDefinition -Name $RoleName -Scope $Scope | Remove-AzRoleDefinition -Force
 Remove-AzADUser -UserPrincipalName $TestUserUpn
 Remove-AzResourceGroup -Name $RgName -Force
-```
