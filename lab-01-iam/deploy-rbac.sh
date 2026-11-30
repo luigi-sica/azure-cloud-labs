@@ -1,4 +1,3 @@
-```bash
 # Variables
 SUBSCRIPTION_ID="<SUBSCRIPTION_ID>"
 TENANT_DOMAIN="<TENANT_DOMAIN>.onmicrosoft.com"
@@ -51,4 +50,3 @@ az login --tenant "$TENANT_DOMAIN"
 az group delete --name "$RG_NAME" --yes --no-wait
 az ad user delete --id "$TEST_USER_UPN"
 az role definition delete --name "$ROLE_NAME"
-```
